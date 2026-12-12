@@ -15,6 +15,12 @@ Compatible con OIE **4.6.0** y **4.7.0**. Requiere reiniciar el motor tras insta
 
 ## Cambios
 
+### 1.0.3
+- Terminador de trama tolerante: si el terminador configurado es de CR/LF (por defecto `0D 0A`), se acepta cualquier combinación que mande el analizador: CR LF, solo CR, solo LF o LF CR. Antes, un analizador que mandaba solo LF (o LF CR) daba `Malformed frame terminator`, y uno que mandaba solo CR se quedaba esperando hasta el *Frame Timeout*.
+- Se ignoran los CR/LF sueltos entre tramas.
+- Errores más claros: el mensaje incluye los bytes esperados, los recibidos y la trama completa, y avisa si parece que *Use Checksum* no coincide con lo que manda el analizador (checksum presente con la opción desmarcada, o ausente con la opción marcada).
+- Los jars ya no van firmados (se ha recompilado `AstmProtocolEngine`; ver [`src/`](src/)). Las clases del cliente Swing y del servidor no cambian.
+
 ### 1.0.2
 - `mirthVersion` = `4.6.0, 4.7.0` para que el motor 4.7.0 acepte la extensión.
 - Corregido: en el administrador web, las casillas *Validate Frame Number*, *Ignore Server Side Cancel*, *Use Checksum*, *Use Strict Validation*, *Bidirectional* y *Escape Special Characters* se mostraban marcadas al reabrir el canal aunque estuvieran desactivadas. La API devuelve los booleanos como texto (`"false"`) y el panel los convertía con `!!`, que da `true`. Ahora se usa `asBool()`.
