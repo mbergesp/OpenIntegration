@@ -36,6 +36,54 @@
             "storeDocs": "ssl-manager/README.md",
             "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/ssl-manager",
             "keywords": ["ssl", "tls", "certificados", "https", "tcp", "web service", "keystore", "truststore"]
+        },
+        {
+            "id": "astmmode",
+            "type": "plugin",
+            "name": "Transmission Mode - ASTM E1381",
+            "description": "Modo de transmisión ASTM E1381 (bajo nivel de ASTM E1394) para TCP Listener/Sender: establecimiento ENQ/ACK/NAK, tramas numeradas con checksum, terminación EOT y codificación de caracteres especiales.",
+            "version": "1.0.2",
+            "ui": ["web", "swing"],
+            "minEngineVersion": "4.6.0",
+            "maxEngineVersion": null,
+            "restartRequired": true,
+            "artifact": "astm-mode/dist/astmmode-{version}.zip",
+            "checksumUrl": "https://raw.githubusercontent.com/mbergesp/OpenIntegration/main/astm-mode/dist/astmmode-1.0.2.zip.sha256",
+            "storeDocs": "astm-mode/README.md",
+            "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/astm-mode",
+            "keywords": ["astm", "e1381", "e1394", "tcp", "laboratorio", "transmission mode", "analizadores"]
+        },
+        {
+            "id": "astmdatatype",
+            "type": "datatype",
+            "name": "ASTM E1394 Data Type",
+            "description": "Tipo de dato ASTM E1394: cada registro (H, P, O, R, L...) se convierte en un segmento XML con campos, repeticiones y componentes, igual que HL7 v2.x. Detecta CR, CRLF o LF como delimitador.",
+            "version": "1.0.1",
+            "ui": ["web", "swing"],
+            "minEngineVersion": "4.6.0",
+            "maxEngineVersion": null,
+            "restartRequired": true,
+            "artifact": "astm-datatype/dist/astmdatatype-{version}.zip",
+            "checksumUrl": "https://raw.githubusercontent.com/mbergesp/OpenIntegration/main/astm-datatype/dist/astmdatatype-1.0.1.zip.sha256",
+            "storeDocs": "astm-datatype/README.md",
+            "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/astm-datatype",
+            "keywords": ["astm", "e1394", "data type", "laboratorio", "analizadores"]
+        },
+        {
+            "id": "channelmetrics",
+            "type": "plugin",
+            "name": "Channel Metrics",
+            "description": "Gráficas por canal de volumen y tiempos de respuesta (P50/P95/P99), comparación entre canales, desglose por destino, anomalías, colas en vivo, principales errores y exportación CSV.",
+            "version": "1.1.1",
+            "ui": ["web"],
+            "minEngineVersion": "4.6.0",
+            "maxEngineVersion": null,
+            "restartRequired": true,
+            "artifact": "channel-metrics/dist/channelmetrics-{version}.zip",
+            "checksumUrl": "https://raw.githubusercontent.com/mbergesp/OpenIntegration/main/channel-metrics/dist/channelmetrics-1.1.1.zip.sha256",
+            "storeDocs": "channel-metrics/README.md",
+            "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/channel-metrics",
+            "keywords": ["metricas", "monitorizacion", "dashboard", "rendimiento", "colas", "errores"]
         }
     ]
 }
