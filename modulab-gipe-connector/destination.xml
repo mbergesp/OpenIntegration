@@ -1,0 +1,17 @@
+<connectorMetaData path="modulabgipe">
+	<name>Modulab GIPE Sender</name>
+	<author>Marcos</author>
+	<pluginVersion>1.0.0</pluginVersion>
+	<mirthVersion>4.7.0</mirthVersion>
+	<url>https://openintegrationengine.org</url>
+	<description>Envia peticiones OML a Modulab mediante HL7SALUDGipe.newRequest (libreria com.werfen.mirth) con todos los parametros configurables desde la pantalla del destino.</description>
+	<clientClassName>com.mirth.connect.connectors.modulabgipe.ModulabGipeWriter</clientClassName>
+	<serverClassName>com.mirth.connect.connectors.modulabgipe.ModulabGipeDispatcher</serverClassName>
+	<sharedClassName>com.mirth.connect.connectors.modulabgipe.ModulabGipeDispatcherProperties</sharedClassName>
+	<library type="CLIENT" path="modulabgipe-client.jar" />
+	<library type="SHARED" path="modulabgipe-shared.jar" />
+	<library type="SERVER" path="modulabgipe-server.jar" />
+	<transformers></transformers>
+	<protocol>modulabgipe</protocol>
+	<type>DESTINATION</type>
+</connectorMetaData>

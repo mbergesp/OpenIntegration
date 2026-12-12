@@ -1,0 +1,83 @@
+/*
+ * Conector de destino "Modulab GIPE Sender" para Open Integration Engine 4.7.
+ *
+ * Compila contra los jars de una instalacion de OIE (no se empaquetan):
+ *   gradle dist -PoieHome="C:/Program Files/Open Integration Engine"
+ * o definiendo la variable de entorno OIE_HOME.
+ *
+ * Resultado: build/dist/modulabgipe-1.0.0.zip, listo para Extensions > Install Extension.
+ */
+plugins {
+    id 'java'
+}
+
+version = '1.0.0'
+
+def oieHome = (findProperty('oieHome') ?: System.getenv('OIE_HOME'))
+def oieDir = oieHome ? file(oieHome) : null
+
+tasks.named('compileJava') {
+    doFirst {
+        if (oieDir == null) {
+            throw new GradleException('Indica la carpeta de instalacion de OIE: -PoieHome=... o variable OIE_HOME')
+        }
+        if (!new File(oieDir, 'server-lib').isDirectory()) {
+            throw new GradleException("No encuentro ${oieDir}/server-lib. ¿Es la carpeta de instalacion de OIE?")
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Todo lo del motor es "provided": ya esta en el servidor y en el Administrator.
+    if (oieDir != null) {
+        compileOnly fileTree(dir: new File(oieDir, 'server-lib'), include: '**/*.jar')
+        compileOnly fileTree(dir: new File(oieDir, 'client-lib'), include: '*.jar')
+    }
+    // La libreria com.werfen.mirth NO se necesita: se carga por reflexion en tiempo de ejecucion.
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+def classesDir = sourceSets.main.output.classesDirs
+def pkg = 'com/mirth/connect/connectors/modulabgipe'
+
+tasks.register('sharedJar', Jar) {
+    archiveFileName = 'modulabgipe-shared.jar'
+    from(classesDir) { include "${pkg}/ModulabGipeDispatcherProperties*.class" }
+    dependsOn tasks.classes
+}
+tasks.register('serverJar', Jar) {
+    archiveFileName = 'modulabgipe-server.jar'
+    from(classesDir) {
+        include "${pkg}/ModulabGipeDispatcher.class", "${pkg}/ModulabGipeDispatcher\$*.class"
+        include "${pkg}/WerfenBridge*.class"
+    }
+    dependsOn tasks.classes
+}
+tasks.register('clientJar', Jar) {
+    archiveFileName = 'modulabgipe-client.jar'
+    from(classesDir) { include "${pkg}/ModulabGipeWriter*.class" }
+    dependsOn tasks.classes
+}
+
+tasks.register('dist', Zip) {
+    description = 'Genera el zip de la extension (motor + panel del web admin).'
+    archiveFileName = "modulabgipe-${version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('dist')
+    into('modulabgipe') {
+        from 'destination.xml'
+        from tasks.sharedJar, tasks.serverJar, tasks.clientJar
+        into('webadmin') {
+            from('webadmin') {
+                include 'plugin.json', 'web/plugin.js'
+            }
+        }
+    }
+}
+
+tasks.named('jar') { enabled = false }

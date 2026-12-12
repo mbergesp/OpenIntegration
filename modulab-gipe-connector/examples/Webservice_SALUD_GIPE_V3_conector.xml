@@ -1,0 +1,329 @@
+<channel version="4.7.0">
+  <id>5525a2a3-d13f-429a-ab90-b0233dbaaf6d</id>
+  <nextMetaDataId>21</nextMetaDataId>
+  <name>Webservice_SALUD_GIPE_V3</name>
+  <description/>
+  <revision>140</revision>
+  <sourceConnector version="4.7.0">
+    <metaDataId>0</metaDataId>
+    <name>sourceConnector</name>
+    <properties class="com.mirth.connect.connectors.ws.WebServiceReceiverProperties" version="4.7.0">
+      <pluginProperties>
+        <com.mirth.connect.plugins.sslmanager.SslConnectorPluginProperties version="4.7.0">
+  <enabled>true</enabled>
+          <identityAlias>oie-modulab</identityAlias>
+          <trustMode>MANAGED_TRUSTSTORE</trustMode>
+          <clientAuthMode>NEED</clientAuthMode>
+          <protocols>
+    <string>TLSv1.3</string>
+          </protocols>
+          <cipherSuites>
+    <string>TLS_AES_128_GCM_SHA256</string>
+          </cipherSuites>
+        </com.mirth.connect.plugins.sslmanager.SslConnectorPluginProperties>
+        <com.mirth.connect.plugins.httpauth.NoneHttpAuthProperties version="4.7.0">
+  <authType>NONE</authType>
+        </com.mirth.connect.plugins.httpauth.NoneHttpAuthProperties>
+      </pluginProperties>
+      <listenerConnectorProperties version="4.7.0">
+        <host>0.0.0.0</host>
+        <port>3000</port>
+      </listenerConnectorProperties>
+      <sourceConnectorProperties version="4.7.0">
+        <responseVariable>ACK_ORL_O22</responseVariable>
+        <respondAfterProcessing>true</respondAfterProcessing>
+        <processBatch>false</processBatch>
+        <firstResponse>false</firstResponse>
+        <processingThreads>1</processingThreads>
+        <resourceIds class="linked-hash-map">
+          <entry>
+            <string>d05aa2c2-6db8-4b0d-965b-a5ddcf96d86c</string>
+            <string>salud</string>
+          </entry>
+          <entry>
+            <string>5bbc7dfd-5b43-49be-94de-b2ecef045c2c</string>
+            <string>modulab</string>
+          </entry>
+        </resourceIds>
+        <queueBufferSize>1000</queueBufferSize>
+      </sourceConnectorProperties>
+      <className>org.tempuri.ModulabSaludGIPE</className>
+      <serviceName>Modulab</serviceName>
+      <soapBinding>DEFAULT</soapBinding>
+    </properties>
+    <transformer version="4.7.0">
+      <elements>
+        <com.mirth.connect.plugins.mapper.MapperStep version="4.7.0">
+          <name>mensaje</name>
+          <sequenceNumber>0</sequenceNumber>
+          <enabled>true</enabled>
+          <variable>mensaje</variable>
+          <mapping>connectorMessage.getRawData()</mapping>
+          <defaultValue/>
+          <replacements/>
+          <scope>CHANNEL</scope>
+        </com.mirth.connect.plugins.mapper.MapperStep>
+        <com.mirth.connect.plugins.mapper.MapperStep version="4.7.0">
+          <name>messageID</name>
+          <sequenceNumber>1</sequenceNumber>
+          <enabled>true</enabled>
+          <variable>messageID</variable>
+          <mapping>msg['MSH']['MSH.10'].toString()</mapping>
+          <defaultValue/>
+          <replacements/>
+          <scope>CHANNEL</scope>
+        </com.mirth.connect.plugins.mapper.MapperStep>
+        <com.mirth.connect.plugins.mapper.MapperStep version="4.7.0">
+          <name>ORC1</name>
+          <sequenceNumber>2</sequenceNumber>
+          <enabled>true</enabled>
+          <variable>ORC1</variable>
+          <mapping>msg['OML_O21.ORDER'][0]['ORC']['ORC.1'].toString()</mapping>
+          <defaultValue/>
+          <replacements/>
+          <scope>CHANNEL</scope>
+        </com.mirth.connect.plugins.mapper.MapperStep>
+      </elements>
+      <inboundTemplate encoding="base64"></inboundTemplate>
+      <outboundTemplate encoding="base64"/>
+      <inboundDataType>XML</inboundDataType>
+      <outboundDataType>XML</outboundDataType>
+      <inboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+        <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+          <stripNamespaces>false</stripNamespaces>
+        </serializationProperties>
+        <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+          <splitType>Element_Name</splitType>
+          <elementName/>
+          <level>1</level>
+          <query/>
+          <batchScript/>
+        </batchProperties>
+      </inboundProperties>
+      <outboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+        <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+          <stripNamespaces>false</stripNamespaces>
+        </serializationProperties>
+        <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+          <splitType>Element_Name</splitType>
+          <elementName/>
+          <level>1</level>
+          <query/>
+          <batchScript/>
+        </batchProperties>
+      </outboundProperties>
+    </transformer>
+    <filter version="4.7.0">
+      <elements/>
+    </filter>
+    <transportName>Web Service Listener</transportName>
+    <mode>SOURCE</mode>
+    <enabled>true</enabled>
+    <waitForPrevious>true</waitForPrevious>
+  </sourceConnector>
+  <destinationConnectors>
+    <connector version="4.7.0">
+      <metaDataId>12</metaDataId>
+      <name>Destination 2</name>
+      <properties class="com.mirth.connect.connectors.modulabgipe.ModulabGipeDispatcherProperties" version="4.7.0">
+        <pluginProperties/>
+        <destinationConnectorProperties version="4.7.0">
+          <queueEnabled>false</queueEnabled>
+          <sendFirst>false</sendFirst>
+          <retryIntervalMillis>10000</retryIntervalMillis>
+          <regenerateTemplate>false</regenerateTemplate>
+          <retryCount>0</retryCount>
+          <rotate>false</rotate>
+          <includeFilterTransformer>false</includeFilterTransformer>
+          <threadCount>1</threadCount>
+          <threadAssignmentVariable/>
+          <validateResponse>false</validateResponse>
+          <resourceIds class="linked-hash-map">
+            <entry>
+              <string>d05aa2c2-6db8-4b0d-965b-a5ddcf96d86c</string>
+              <string>salud</string>
+            </entry>
+            <entry>
+              <string>5bbc7dfd-5b43-49be-94de-b2ecef045c2c</string>
+              <string>modulab</string>
+            </entry>
+          </resourceIds>
+          <queueBufferSize>1000</queueBufferSize>
+          <reattachAttachments>false</reattachAttachments>
+        </destinationConnectorProperties>
+        <connectionMode>CHANNEL_MAP</connectionMode>
+        <interfaceMapKey>aModulabApplicationActionInterface</interfaceMapKey>
+        <hostMapKey>aHost</hostMapKey>
+        <host>127.0.0.1</host>
+        <port>8888</port>
+        <username></username>
+        <password></password>
+        <applicationCode>GIPEP</applicationCode>
+        <centerCode>332</centerCode>
+        <messageTemplate>${mensaje}</messageTemplate>
+        <cInformacion>GIPEREQCOM</cInformacion>
+        <cInformacionNte>GIPEOTHOBS</cInformacionNte>
+        <prefijoNumHost>SGP</prefijoNumHost>
+        <rejectContainerReason></rejectContainerReason>
+        <idGrupoUsuarios>138</idGrupoUsuarios>
+        <reglasRegistro>true</reglasRegistro>
+        <recibirMuestras>false</recibirMuestras>
+        <dateCollection>false</dateCollection>
+        <newDoctor>true</newDoctor>
+        <forcedCodes></forcedCodes>
+        <responseVariable>ACK_ORL_O22</responseVariable>
+        <errorOnEmptyResponse>false</errorOnEmptyResponse>
+      </properties>
+      <transformer version="4.7.0">
+        <elements/>
+        <inboundTemplate encoding="base64"></inboundTemplate>
+        <outboundTemplate encoding="base64"/>
+        <inboundDataType>XML</inboundDataType>
+        <outboundDataType>XML</outboundDataType>
+        <inboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+          <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+            <stripNamespaces>false</stripNamespaces>
+          </serializationProperties>
+          <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+            <splitType>Element_Name</splitType>
+            <elementName/>
+            <level>1</level>
+            <query/>
+            <batchScript/>
+          </batchProperties>
+        </inboundProperties>
+        <outboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+          <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+            <stripNamespaces>false</stripNamespaces>
+          </serializationProperties>
+          <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+            <splitType>Element_Name</splitType>
+            <elementName/>
+            <level>1</level>
+            <query/>
+            <batchScript/>
+          </batchProperties>
+        </outboundProperties>
+      </transformer>
+      <responseTransformer version="4.7.0">
+        <elements/>
+        <inboundTemplate encoding="base64"/>
+        <outboundTemplate encoding="base64"/>
+        <inboundDataType>XML</inboundDataType>
+        <outboundDataType>XML</outboundDataType>
+        <inboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+          <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+            <stripNamespaces>false</stripNamespaces>
+          </serializationProperties>
+          <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+            <splitType>Element_Name</splitType>
+            <elementName/>
+            <level>1</level>
+            <query/>
+            <batchScript/>
+          </batchProperties>
+        </inboundProperties>
+        <outboundProperties class="com.mirth.connect.plugins.datatypes.xml.XMLDataTypeProperties" version="4.7.0">
+          <serializationProperties class="com.mirth.connect.plugins.datatypes.xml.XMLSerializationProperties" version="4.7.0">
+            <stripNamespaces>false</stripNamespaces>
+          </serializationProperties>
+          <batchProperties class="com.mirth.connect.plugins.datatypes.xml.XMLBatchProperties" version="4.7.0">
+            <splitType>Element_Name</splitType>
+            <elementName/>
+            <level>1</level>
+            <query/>
+            <batchScript/>
+          </batchProperties>
+        </outboundProperties>
+      </responseTransformer>
+      <filter version="4.7.0">
+        <elements/>
+      </filter>
+      <transportName>Modulab GIPE Sender</transportName>
+      <mode>DESTINATION</mode>
+      <enabled>true</enabled>
+      <waitForPrevious>true</waitForPrevious>
+    </connector>
+  </destinationConnectors>
+  <preprocessingScript>return message;</preprocessingScript>
+  <postprocessingScript>return;</postprocessingScript>
+  <deployScript>importPackage(com.werfen.mirth);
+
+    var modulabConnection=new ModulabConnection($cfg('modulab_host'), $cfg('modulab_port'), $cfg('modulab_user'), $cfg('modulab_password'), "GIPEP", "332");
+    modulabConnection.connectToModulabHost();
+    globalChannelMap.put('modulabConnection',modulabConnection);
+    globalChannelMap.put('aModulabApplicationActionInterface',modulabConnection.getModulabApplicationActionInterface());
+    globalChannelMap.put('aHost',modulabConnection.getHost());
+    
+
+return;</deployScript>
+  <undeployScript>importPackage(com.werfen.mirth);
+
+var modulabConnection = globalChannelMap.get('modulabConnection');
+if (modulabConnection != null) {
+    modulabConnection.disconnect();
+}
+
+return;</undeployScript>
+  <properties version="4.7.0">
+    <clearGlobalChannelMap>true</clearGlobalChannelMap>
+    <messageStorageMode>PRODUCTION</messageStorageMode>
+    <encryptData>false</encryptData>
+    <encryptAttachments>false</encryptAttachments>
+    <encryptCustomMetaData>false</encryptCustomMetaData>
+    <removeContentOnCompletion>false</removeContentOnCompletion>
+    <removeOnlyFilteredOnCompletion>false</removeOnlyFilteredOnCompletion>
+    <removeAttachmentsOnCompletion>false</removeAttachmentsOnCompletion>
+    <initialState>STARTED</initialState>
+    <storeAttachments>false</storeAttachments>
+    <metaDataColumns>
+      <metaDataColumn>
+        <name>SOURCE</name>
+        <type>STRING</type>
+        <mappingName>mirth_source</mappingName>
+      </metaDataColumn>
+      <metaDataColumn>
+        <name>TYPE</name>
+        <type>STRING</type>
+        <mappingName>mirth_type</mappingName>
+      </metaDataColumn>
+      <metaDataColumn>
+        <name>TIPO</name>
+        <type>STRING</type>
+        <mappingName>ORC1</mappingName>
+      </metaDataColumn>
+    </metaDataColumns>
+    <attachmentProperties version="4.7.0">
+      <type>None</type>
+      <properties/>
+    </attachmentProperties>
+    <resourceIds class="linked-hash-map">
+      <entry>
+        <string>d05aa2c2-6db8-4b0d-965b-a5ddcf96d86c</string>
+        <string>salud</string>
+      </entry>
+      <entry>
+        <string>5bbc7dfd-5b43-49be-94de-b2ecef045c2c</string>
+        <string>modulab</string>
+      </entry>
+    </resourceIds>
+  </properties>
+  <exportData>
+    <metadata>
+      <enabled>true</enabled>
+      <lastModified>
+        <time>1797066377919</time>
+        <timezone>Europe/Madrid</timezone>
+      </lastModified>
+      <pruningSettings>
+        <pruneMetaDataDays>1</pruneMetaDataDays>
+        <archiveEnabled>true</archiveEnabled>
+        <pruneErroredMessages>false</pruneErroredMessages>
+      </pruningSettings>
+      <userId>1</userId>
+    </metadata>
+    <dependentIds/>
+    <dependencyIds/>
+    <channelTags/>
+  </exportData>
+</channel>

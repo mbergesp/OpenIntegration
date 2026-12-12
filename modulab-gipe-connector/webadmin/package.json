@@ -1,0 +1,7 @@
+{
+  "name": "modulabgipe-webadmin",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node web/build.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

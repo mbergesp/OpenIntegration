@@ -1,0 +1,10 @@
+{
+    "id": "connector-modulabgipe",
+    "name": "Modulab GIPE Sender",
+    "version": "1.0.0",
+    "author": "Marcos",
+    "description": "Panel del conector de destino Modulab GIPE Sender (sustituye al JavaScript Writer de Webservice_SALUD_GIPE_V2).",
+    "enabled": true,
+    "oie": { "apiMin": "4.6" },
+    "client": { "entry": "web/plugin.js" }
+}
