@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "name": "OpenIntegration (mbergesp)",
+    "publisher": "Marcos",
+    "homepage": "https://github.com/mbergesp/OpenIntegration",
+    "authors": ["Marcos"],
+    "items": [
+        {
+            "id": "modulabgipe",
+            "type": "connector",
+            "name": "Modulab GIPE Sender",
+            "description": "Conector de destino que envía peticiones OML a Modulab (HL7SALUDGipe.newRequest) con todos los parámetros configurables en la pantalla del destino. Requiere la librería com.werfen.mirth en el motor.",
+            "version": "1.0.0",
+            "ui": ["web", "swing"],
+            "minEngineVersion": "4.7.0",
+            "maxEngineVersion": null,
+            "restartRequired": true,
+            "artifact": "modulab-gipe-connector/dist/modulabgipe-{version}.zip",
+            "checksumUrl": "https://raw.githubusercontent.com/mbergesp/OpenIntegration/main/modulab-gipe-connector/dist/modulabgipe-1.0.0.zip.sha256",
+            "storeDocs": "modulab-gipe-connector/README.md",
+            "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/modulab-gipe-connector",
+            "keywords": ["modulab", "werfen", "gipe", "hl7", "oml", "laboratorio", "destination"]
+        }
+    ]
+}
