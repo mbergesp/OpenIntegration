@@ -17,8 +17,8 @@ En el web admin de OIE: **Community Store → Settings → Sources → añadir f
 
 Guarda y pulsa *Refresh/Sync*. Aparecerá **Modulab GIPE Sender** en *Discover*.
 
-Alternativa: fuente `org` con `mbergesp` y topic `oie-plugin` (el repo ya lleva ese
-topic), que recoge cualquier repo tuyo con ese topic.
+Alternativa: fuente `org` con `mbergesp` y topic `oie-plugin`, que recoge cualquier repo tuyo con ese topic (añádelo en GitHub:
+*About → ⚙ → Topics*).
 
 > La fuente es local a cada motor. Para que salgan a todos los usuarios de la store
 > sin configurar nada hay que entrar en el
