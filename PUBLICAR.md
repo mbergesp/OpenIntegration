@@ -15,7 +15,7 @@ En el web admin de OIE: **Community Store → Settings → Sources → añadir f
 | Kind | `repo` |
 | Repo | `mbergesp/OpenIntegration` |
 
-Guarda y pulsa *Refresh/Sync*. Aparecerán **Modulab GIPE Sender** y **SSL Manager** en *Discover*.
+Guarda y pulsa *Refresh/Sync*. Aparecerán **Modulab GIPE Sender**, **SSL Manager**, **Transmission Mode - ASTM E1381**, **ASTM E1394 Data Type** y **Channel Metrics** en *Discover*.
 
 Alternativa: fuente `org` con `mbergesp` y topic `oie-plugin`, que recoge cualquier repo tuyo con ese topic (añádelo en GitHub:
 *About → ⚙ → Topics*).
@@ -31,6 +31,7 @@ Alternativa: fuente `org` con `mbergesp` y topic `oie-plugin`, que recoge cualqu
    - una sola carpeta raíz dentro del zip, igual al `path` del descriptor
      (`plugin.xml`, `source.xml` o `destination.xml`);
    - `<pluginVersion>` del descriptor igual a la `version` del item en `oie.json`.
+   - `<mirthVersion>` debe incluir la versión exacta del motor (p. ej. `4.6.0, 4.7.0`): OIE no carga la extensión si no coincide.
 2. Cópialo a `<carpeta-extensión>/dist/<id>-<versión>.zip` (no borres los anteriores).
 3. Ejecuta `scripts/checksums.sh` para generar el `.sha256`.
 4. En `oie.json`, añade o edita el item:
