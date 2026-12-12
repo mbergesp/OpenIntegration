@@ -15,7 +15,7 @@ En el web admin de OIE: **Community Store → Settings → Sources → añadir f
 | Kind | `repo` |
 | Repo | `mbergesp/OpenIntegration` |
 
-Guarda y pulsa *Refresh/Sync*. Aparecerá **Modulab GIPE Sender** en *Discover*.
+Guarda y pulsa *Refresh/Sync*. Aparecerán **Modulab GIPE Sender** y **SSL Manager** en *Discover*.
 
 Alternativa: fuente `org` con `mbergesp` y topic `oie-plugin`, que recoge cualquier repo tuyo con ese topic (añádelo en GitHub:
 *About → ⚙ → Topics*).

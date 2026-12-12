@@ -20,6 +20,22 @@
             "storeDocs": "modulab-gipe-connector/README.md",
             "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/modulab-gipe-connector",
             "keywords": ["modulab", "werfen", "gipe", "hl7", "oml", "laboratorio", "destination"]
+        },
+        {
+            "id": "sslmanager",
+            "type": "plugin",
+            "name": "SSL Manager",
+            "description": "Gestión centralizada de certificados SSL/TLS (identidades y de confianza) con selección por conector de certificado, confianza, autenticación de cliente y protocolos/cipher suites para los conectores HTTP, TCP y Web Service.",
+            "version": "1.2.1",
+            "ui": ["web", "swing"],
+            "minEngineVersion": "4.6.0",
+            "maxEngineVersion": null,
+            "restartRequired": true,
+            "artifact": "ssl-manager/dist/sslmanager-{version}.zip",
+            "checksumUrl": "https://raw.githubusercontent.com/mbergesp/OpenIntegration/main/ssl-manager/dist/sslmanager-1.2.1.zip.sha256",
+            "storeDocs": "ssl-manager/README.md",
+            "documentation": "https://github.com/mbergesp/OpenIntegration/tree/main/ssl-manager",
+            "keywords": ["ssl", "tls", "certificados", "https", "tcp", "web service", "keystore", "truststore"]
         }
     ]
 }
